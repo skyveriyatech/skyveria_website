@@ -1,8 +1,19 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { INITIATIVE_LIST } from "@/data/ventures";
 import { VentureEmblem } from "@/components/VentureEmblem";
 import { ParallaxLayer, ParallaxReveal } from "@/components/Parallax";
+
+const HERO_IMAGE = {
+  url: "https://images.unsplash.com/photo-1773169264121-62f8e884e231?auto=format&fit=crop&w=1200&q=85",
+  alt: "Contemporary museum gallery installation and sculptural architectural space",
+};
+
+const ARTIST_NETWORK_IMAGE = {
+  url: "https://images.unsplash.com/photo-1747311585699-d7a659864cac?auto=format&fit=crop&w=1400&q=80",
+  alt: "Artist painting and preparing artworks inside a natural-light studio",
+};
 
 const WHAT_WE_DO = [
   {
@@ -10,24 +21,39 @@ const WHAT_WE_DO = [
     title: "Public and Civic Art",
     desc: "Murals, sculptures and installations for streets, stations, parks, civic buildings and heritage sites.",
     accentBorder: "border-t-[#E85D4E]",
+    imageUrl:
+      "https://images.unsplash.com/photo-1514193738695-02062d5d22b1?auto=format&fit=crop&w=1000&q=80",
+    imageAlt: "Vibrant large-scale outdoor civic mural painting on an urban wall",
   },
   {
     index: "02",
     title: "Commissions for Institutions and Businesses",
     desc: "Artworks made for a specific place like offices, campuses, hotels, restaurants and new developments.",
     accentBorder: "border-t-[#0EA5E9]",
+    imageUrl:
+      "https://images.unsplash.com/photo-1722916857603-b48184d6b732?auto=format&fit=crop&w=1000&q=80",
+    imageAlt:
+      "Modern architectural atrium and institutional interior space curated with art",
   },
   {
     index: "03",
     title: "Community Art Programmes",
     desc: "Projects led by artists, where local people help shape the work.",
     accentBorder: "border-t-[#10B981]",
+    imageUrl:
+      "https://images.unsplash.com/photo-1577083300575-b42d4598b25b?auto=format&fit=crop&w=1000&q=80",
+    imageAlt:
+      "Collaborative painting studio and community workshop canvases in progress",
   },
   {
     index: "04",
     title: "Partnerships",
     desc: "We connect artists, organisations and institutions around a shared project.",
     accentBorder: "border-t-[#6C7A89]",
+    imageUrl:
+      "https://images.unsplash.com/photo-1774514580497-77d821c40d0a?auto=format&fit=crop&w=1000&q=80",
+    imageAlt:
+      "Visitors and curators engaging inside a contemporary museum exhibition hall",
   },
 ];
 
@@ -70,83 +96,95 @@ export default function Home() {
       <section
         id="home"
         aria-labelledby="hero-heading"
-        className="architectural-grid relative flex min-h-[82vh] items-center overflow-hidden border-b border-[#6C7A89]/15 bg-white px-5 py-20 sm:px-8 sm:py-28"
+        className="architectural-grid relative flex min-h-[82vh] items-center overflow-hidden border-b border-[#6C7A89]/15 bg-white px-5 py-16 sm:px-8 sm:py-24"
       >
         <ParallaxLayer
           speed={-0.18}
-          className="pointer-events-none absolute inset-x-0 top-12 flex select-none justify-center"
+          className="pointer-events-none absolute inset-x-0 top-10 flex select-none justify-center"
         >
-          <span className="font-display text-[17vw] leading-none font-semibold tracking-tight text-[#6C7A89]/[0.05]">
+          <span className="font-display text-[17vw] leading-none font-semibold tracking-tight text-[#6C7A89]/[0.04]">
             SKYVERIYA
           </span>
         </ParallaxLayer>
 
-        <ParallaxLayer
-          speed={0.14}
-          className="pointer-events-none absolute -right-12 top-16 hidden h-72 w-72 border border-[#6C7A89]/20 lg:block"
-        >
-          <div className="h-full w-full" />
-        </ParallaxLayer>
-
-        <ParallaxLayer
-          speed={-0.12}
-          className="pointer-events-none absolute bottom-12 right-24 hidden h-44 w-44 bg-[#6C7A89]/[0.06] lg:block"
-        >
-          <div className="h-full w-full" />
-        </ParallaxLayer>
-
         <div className="relative z-10 mx-auto w-full max-w-6xl">
-          <ParallaxLayer speed={0.04}>
-            <p className="text-xs font-semibold tracking-[0.22em] text-slate-brand uppercase">
-              A creative enterprise · India
-            </p>
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            <ParallaxLayer speed={0.04} className="lg:col-span-7">
+              <p className="text-xs font-semibold tracking-[0.22em] text-slate-brand uppercase">
+                A creative enterprise · India
+              </p>
 
-            <h1
-              id="hero-heading"
-              className="font-display mt-5 max-w-4xl text-5xl leading-[1.04] font-semibold tracking-tight text-ink sm:text-7xl"
+              <h1
+                id="hero-heading"
+                className="font-display mt-5 text-5xl leading-[1.04] font-semibold tracking-tight text-ink sm:text-7xl"
+              >
+                One Vision.{" "}
+                <span className="italic text-slate-brand">Infinite Value.</span>
+              </h1>
+
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed font-medium text-ink sm:text-xl">
+                We bring artists, institutions and communities together to
+                create cultural experiences that last.
+              </p>
+
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
+                Skyveriya brings art into public and private spaces. We work
+                with government bodies and private clients. We manage every
+                stage of an art project, from the first idea to the finished
+                work.
+              </p>
+
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/enquiry"
+                  className="btn-elegant-dark inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-xs font-semibold tracking-wider uppercase sm:text-sm"
+                >
+                  <span>Commission a Project</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+
+                <Link
+                  href="/enquiry?type=artist"
+                  className="btn-elegant-outline inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs font-semibold tracking-wider uppercase sm:text-sm"
+                >
+                  <span>Join the Artist Network</span>
+                </Link>
+              </div>
+            </ParallaxLayer>
+
+            {/* Right Parallax Gallery Photograph */}
+            <div className="relative lg:col-span-5">
+              <ParallaxLayer
+                speed={-0.08}
+                className="pointer-events-none absolute -bottom-5 -left-5 hidden h-full w-full rounded-2xl border border-[#6C7A89]/25 lg:block"
+              >
+                <div className="h-full w-full" />
+              </ParallaxLayer>
+
+              <ParallaxLayer speed={0.05}>
+                <div className="editorial-panel relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#F8FAFC]">
+                  <Image
+                    src={HERO_IMAGE.url}
+                    alt={HERO_IMAGE.alt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                  />
+                </div>
+              </ParallaxLayer>
+            </div>
+          </div>
+
+          <div className="mt-14 flex justify-end border-t border-[#6C7A89]/15 pt-6 text-xs text-ink-muted">
+            <a
+              href="#company-profile"
+              className="inline-flex items-center gap-1.5 font-medium tracking-wider text-slate-brand uppercase transition-colors hover:text-ink"
             >
-              One Vision.{" "}
-              <span className="italic text-slate-brand">Infinite Value.</span>
-            </h1>
-
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed font-medium text-ink sm:text-xl">
-              We bring artists, institutions and communities together to create
-              cultural experiences that last.
-            </p>
-
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
-              Skyveriya brings art into public and private spaces. We work with
-              government bodies and private clients. We manage every stage of an
-              art project, from the first idea to the finished work.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                href="/enquiry"
-                className="btn-elegant-dark inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-xs font-semibold tracking-wider uppercase sm:text-sm"
-              >
-                <span>Commission a Project</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-
-              <Link
-                href="/enquiry?type=artist"
-                className="btn-elegant-outline inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs font-semibold tracking-wider uppercase sm:text-sm"
-              >
-                <span>Join the Artist Network</span>
-              </Link>
-            </div>
-
-            <div className="mt-14 flex justify-end border-t border-[#6C7A89]/15 pt-6 text-xs text-ink-muted">
-              <a
-                href="#company-profile"
-                className="inline-flex items-center gap-1.5 font-medium tracking-wider text-slate-brand uppercase transition-colors hover:text-ink"
-              >
-                <span>Scroll</span>
-                <ArrowDown className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </ParallaxLayer>
+              <span>Scroll</span>
+              <ArrowDown className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -210,19 +248,30 @@ export default function Home() {
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
             {WHAT_WE_DO.map((item, idx) => (
               <ParallaxReveal key={item.index} delayMs={idx * 90}>
-                <div
-                  className={`editorial-panel h-full rounded-2xl border-t-2 p-8 sm:p-9 ${item.accentBorder}`}
+                <article
+                  className={`editorial-panel group flex h-full flex-col overflow-hidden rounded-2xl border-t-2 ${item.accentBorder}`}
                 >
-                  <span className="font-display text-2xl font-semibold italic text-slate-brand">
-                    {item.index}
-                  </span>
-                  <h3 className="font-display mt-4 text-2xl font-semibold text-ink sm:text-3xl">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-                    {item.desc}
-                  </p>
-                </div>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC]">
+                    <Image
+                      src={item.imageUrl}
+                      alt={item.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-8 sm:p-9">
+                    <span className="font-display text-2xl font-semibold italic text-slate-brand">
+                      {item.index}
+                    </span>
+                    <h3 className="font-display mt-3 text-2xl font-semibold text-ink sm:text-3xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+                      {item.desc}
+                    </p>
+                  </div>
+                </article>
               </ParallaxReveal>
             ))}
           </div>
@@ -284,17 +333,32 @@ export default function Home() {
 
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
             {INITIATIVE_LIST.map((item, idx) => (
-              <ParallaxReveal key={item.slug} delayMs={idx * 110} className="h-full">
-                <article className="editorial-panel flex h-full flex-col justify-between rounded-2xl p-8 transition-colors duration-300 hover:border-[#6C7A89]/45">
-                    <div>
+              <ParallaxReveal
+                key={item.slug}
+                delayMs={idx * 110}
+                className="h-full"
+              >
+                <article className="editorial-panel group flex h-full flex-col justify-between overflow-hidden rounded-2xl transition-colors duration-300 hover:border-[#6C7A89]/45">
+                  <div>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC]">
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    </div>
+
+                    <div className="p-8">
                       <div className="flex items-center justify-between gap-4">
-                        <VentureEmblem slug={item.slug} size="lg" />
-                        <span className="font-display text-4xl leading-none font-semibold text-[#6C7A89]/25 select-none">
+                        <VentureEmblem slug={item.slug} size="md" />
+                        <span className="font-display text-3xl leading-none font-semibold text-[#6C7A89]/30 select-none">
                           {item.numeral}
                         </span>
                       </div>
 
-                      <p className="mt-7 text-xs font-semibold tracking-wider text-slate-brand uppercase">
+                      <p className="mt-6 text-xs font-semibold tracking-wider text-slate-brand uppercase">
                         {item.category}
                       </p>
 
@@ -314,17 +378,18 @@ export default function Home() {
                         {item.pillars.join("  |  ")}
                       </p>
                     </div>
+                  </div>
 
-                    <div className="mt-8 border-t border-[#6C7A89]/15 pt-6">
-                      <Link
-                        href={`/${item.slug}`}
-                        className="btn-elegant-dark inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold tracking-wider uppercase"
-                      >
-                        <span>{item.ctaLabel}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
-                  </article>
+                  <div className="border-t border-[#6C7A89]/15 px-8 py-6">
+                    <Link
+                      href={`/${item.slug}`}
+                      className="btn-elegant-dark inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold tracking-wider uppercase"
+                    >
+                      <span>{item.ctaLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </article>
               </ParallaxReveal>
             ))}
           </div>
@@ -339,8 +404,8 @@ export default function Home() {
       >
         <div className="mx-auto max-w-6xl">
           <ParallaxReveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-5">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-6">
                 <h2
                   id="artist-network-heading"
                   className="font-display text-3xl leading-tight font-semibold text-ink sm:text-5xl"
@@ -350,10 +415,8 @@ export default function Home() {
                     Real opportunities.
                   </span>
                 </h2>
-              </div>
 
-              <div className="lg:col-span-7">
-                <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
+                <p className="mt-6 text-base leading-relaxed text-ink-muted sm:text-lg">
                   The Skyveriya Artist Network brings together visual artists,
                   sculptors, muralists, performing artists and interdisciplinary
                   practitioners. We connect their talent with public art
@@ -369,6 +432,20 @@ export default function Home() {
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <ParallaxLayer speed={0.04}>
+                  <div className="editorial-panel relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#F8FAFC]">
+                    <Image
+                      src={ARTIST_NETWORK_IMAGE.url}
+                      alt={ARTIST_NETWORK_IMAGE.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </ParallaxLayer>
               </div>
             </div>
           </ParallaxReveal>
@@ -417,7 +494,9 @@ export default function Home() {
                 <div className="max-w-2xl">
                   <h2 className="font-display text-3xl leading-tight font-semibold text-white sm:text-5xl">
                     Have a project in mind?{" "}
-                    <span className="italic">Let&apos;s start a conversation.</span>
+                    <span className="italic">
+                      Let&apos;s start a conversation.
+                    </span>
                   </h2>
                   <p className="mt-4 text-sm leading-relaxed text-white/85 sm:text-base">
                     For commissions, institutional partnerships, collaborations

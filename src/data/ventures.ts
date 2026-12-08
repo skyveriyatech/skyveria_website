@@ -16,6 +16,8 @@ export interface InitiativeInfo {
   pillars: string[];
   focusAreas: string[];
   accentColor: string;
+  imageUrl: string;
+  imageAlt: string;
 }
 
 const artxoonEnvUrl = process.env.NEXT_PUBLIC_ARTXOON_URL?.trim() || "";
@@ -45,6 +47,10 @@ export const INITIATIVES: Record<InitiativeSlug, InitiativeInfo> = {
       "Amplify creative work to reach institutions and collectors",
     ],
     accentColor: "#E85D4E",
+    imageUrl:
+      "https://images.unsplash.com/photo-1772617616268-a2f27d194fce?auto=format&fit=crop&w=1200&q=80",
+    imageAlt:
+      "Art gallery exhibition hall featuring framed paintings and classical sculptures",
   },
   taksh: {
     slug: "taksh",
@@ -68,6 +74,10 @@ export const INITIATIVES: Record<InitiativeSlug, InitiativeInfo> = {
       "Authentication, provenance research, and applied industry readiness",
     ],
     accentColor: "#0EA5E9",
+    imageUrl:
+      "https://images.unsplash.com/photo-1764988595323-a6fde9e90c87?auto=format&fit=crop&w=1200&q=80",
+    imageAlt:
+      "Library interior with curated art, architecture, and heritage reference books",
   },
   "abc-foundation": {
     slug: "abc-foundation",
@@ -91,6 +101,10 @@ export const INITIATIVES: Record<InitiativeSlug, InitiativeInfo> = {
       "Publishing critical writing and advancing contemporary discourse",
     ],
     accentColor: "#10B981",
+    imageUrl:
+      "https://images.unsplash.com/photo-1787806762655-179f138b3eee?auto=format&fit=crop&w=1200&q=80",
+    imageAlt:
+      "Contemporary museum exhibition space dedicated to cultural dialogue and research",
   },
 };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
@@ -135,57 +136,70 @@ export function VentureRedirectGateway({
           {/* Left Initiative Details */}
           <ParallaxLayer speed={-0.03} className="lg:col-span-7">
             <ParallaxReveal>
-              <div className="editorial-panel flex h-full flex-col justify-between rounded-2xl p-8 sm:p-12">
-                <div>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <VentureEmblem slug={initiative.slug} size="lg" />
-                    <div>
-                      <p className="text-xs font-semibold tracking-[0.18em] text-slate-brand uppercase">
-                        {initiative.category}
-                      </p>
-                      <p className="mt-1 text-xs font-medium text-ink-muted">
-                        An initiative within Skyveriya LLP
-                      </p>
-                    </div>
-                  </div>
-
-                  <h1 className="font-display mt-8 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
-                    {initiative.name}
-                  </h1>
-                  <p className="font-display mt-3 text-lg italic text-slate-brand sm:text-xl">
-                    {initiative.tagline}
-                  </p>
-                  <p className="mt-5 text-sm leading-relaxed text-ink-muted sm:text-base">
-                    {initiative.description}
-                  </p>
-
-                  <div className="my-8 h-[1px] bg-[#6C7A89]/15" />
-
-                  <h2 className="text-xs font-semibold tracking-[0.2em] text-slate-brand uppercase">
-                    Focus Areas
-                  </h2>
-                  <ul className="mt-4 flex flex-col gap-3">
-                    {initiative.focusAreas.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-3 text-sm text-ink"
-                      >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-slate-brand" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+              <div className="editorial-panel flex h-full flex-col justify-between overflow-hidden rounded-2xl">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F8FAFC]">
+                  <Image
+                    src={initiative.imageUrl}
+                    alt={initiative.imageAlt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover"
+                  />
                 </div>
 
-                <div className="mt-10 flex flex-wrap gap-2">
-                  {initiative.pillars.map((tag) => (
-                    <span
-                      key={tag}
-                      className="editorial-ivory rounded-full px-4 py-1.5 text-xs font-medium text-ink"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className="flex flex-1 flex-col justify-between p-8 sm:p-12">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <VentureEmblem slug={initiative.slug} size="lg" />
+                      <div>
+                        <p className="text-xs font-semibold tracking-[0.18em] text-slate-brand uppercase">
+                          {initiative.category}
+                        </p>
+                        <p className="mt-1 text-xs font-medium text-ink-muted">
+                          An initiative within Skyveriya LLP
+                        </p>
+                      </div>
+                    </div>
+
+                    <h1 className="font-display mt-8 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+                      {initiative.name}
+                    </h1>
+                    <p className="font-display mt-3 text-lg italic text-slate-brand sm:text-xl">
+                      {initiative.tagline}
+                    </p>
+                    <p className="mt-5 text-sm leading-relaxed text-ink-muted sm:text-base">
+                      {initiative.description}
+                    </p>
+
+                    <div className="my-8 h-[1px] bg-[#6C7A89]/15" />
+
+                    <h2 className="text-xs font-semibold tracking-[0.2em] text-slate-brand uppercase">
+                      Focus Areas
+                    </h2>
+                    <ul className="mt-4 flex flex-col gap-3">
+                      {initiative.focusAreas.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 text-sm text-ink"
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-slate-brand" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-10 flex flex-wrap gap-2">
+                    {initiative.pillars.map((tag) => (
+                      <span
+                        key={tag}
+                        className="editorial-ivory rounded-full px-4 py-1.5 text-xs font-medium text-ink"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </ParallaxReveal>
