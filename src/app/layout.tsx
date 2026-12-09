@@ -3,6 +3,8 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { RouteTransition } from "@/components/RouteTransition";
+import { MobileActionBar } from "@/components/MobileActionBar";
 
 const cormorant = Cormorant_Garamond({
   weight: ["500", "600", "700"],
@@ -31,8 +33,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-white text-ink selection:bg-[#6C7A89] selection:text-white">
         <Navbar />
-        <main className="flex-1 overflow-x-clip">{children}</main>
+        <main className="flex-1 overflow-x-clip">
+          <RouteTransition>{children}</RouteTransition>
+        </main>
         <Footer />
+        <MobileActionBar />
       </body>
     </html>
   );

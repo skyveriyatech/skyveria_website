@@ -30,7 +30,7 @@ body {
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-/* Architectural Editorial Surfaces (Flat, Crisp Hairlines, Zero Neumorphism/Skeuomorphism) */
+/* Architectural Editorial Surfaces */
 .editorial-panel {
   background-color: #ffffff;
   border: 1px solid rgba(108, 122, 137, 0.18);
@@ -71,8 +71,8 @@ body {
 .btn-elegant-dark:hover {
   background-color: #6C7A89;
   border-color: #6C7A89;
-  transform: translateY(-1px);
-  box-shadow: 0 12px 24px -10px rgba(29, 37, 45, 0.28);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(29, 37, 45, 0.32);
 }
 
 .btn-elegant-outline {
@@ -85,19 +85,20 @@ body {
 .btn-elegant-outline:hover {
   border-color: #1D252D;
   background-color: #f7f9fb;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn-elegant-white {
   background-color: #ffffff;
   color: #1D252D;
   border: 1px solid #ffffff;
-  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
 }
 
 .btn-elegant-white:hover {
   background-color: #f1f5f9;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.22);
 }
 
 /* Subtle Architectural Grid Pattern */
@@ -108,30 +109,125 @@ body {
   background-size: 64px 64px;
 }
 
-/* Smooth Parallax & Scroll Reveal */
+/* Fluid Motion & Parallax Keyframes */
 .parallax-layer {
   will-change: transform;
 }
 
+@keyframes heroLineRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0) skewY(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0%, 0) skewY(0deg);
+  }
+}
+
+.hero-line-reveal {
+  display: inline-block;
+  animation: heroLineRise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-fade-up {
+  animation: heroFadeUp 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.5deg);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars cleanly for mobile horizontal snap carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes routeCurtainIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.route-animate-in {
+  animation: routeCurtainIn 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .reveal-block {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translate3d(0, 28px, 0) scale(0.985);
   transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-block.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .parallax-layer {
+  .parallax-layer,
+  .hero-line-reveal,
+  .hero-fade-up,
+  .float-slow,
+  .marquee-track,
+  .route-animate-in {
+    animation: none !important;
     transform: none !important;
+    opacity: 1 !important;
   }
   .reveal-block {
     opacity: 1;

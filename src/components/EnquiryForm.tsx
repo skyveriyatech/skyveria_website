@@ -12,7 +12,11 @@ import {
   Send,
   Trash2,
 } from "lucide-react";
-import { ParallaxLayer, ParallaxReveal } from "@/components/Parallax";
+import {
+  MouseParallaxAnchor,
+  ParallaxLayer,
+  ParallaxReveal,
+} from "@/components/Parallax";
 
 type EnquiryKind = "commission" | "artist";
 
@@ -249,14 +253,16 @@ export function EnquiryForm() {
   };
 
   return (
-    <div className="architectural-grid relative overflow-hidden bg-white px-5 py-12 sm:px-8 sm:py-20">
+    <div className="architectural-grid relative overflow-hidden bg-white px-5 py-8 sm:px-8 sm:py-20">
       <ParallaxLayer
-        speed={-0.14}
+        speed={-0.16}
         className="pointer-events-none absolute right-8 top-6 select-none"
       >
-        <span className="font-display text-[12vw] leading-none font-semibold text-[#6C7A89]/[0.05]">
-          SKYVERIYA
-        </span>
+        <MouseParallaxAnchor strength={-20}>
+          <span className="font-display text-[12vw] leading-none font-semibold text-[#6C7A89]/[0.05]">
+            SKYVERIYA
+          </span>
+        </MouseParallaxAnchor>
       </ParallaxLayer>
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-10">
@@ -406,17 +412,17 @@ export function EnquiryForm() {
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="editorial-panel rounded-2xl p-8 sm:p-12"
+                  className="editorial-panel rounded-2xl p-6 sm:p-12"
                 >
                   {/* Mode Switcher: Commission a Project vs Join the Artist Network */}
-                  <div className="flex flex-wrap gap-2 border-b border-[#6C7A89]/15 pb-6">
+                  <div className="flex flex-col gap-2 border-b border-[#6C7A89]/15 pb-6 sm:flex-row">
                     <button
                       type="button"
                       onClick={() => {
                         setKind("commission");
                         setErrors({});
                       }}
-                      className={`rounded-full px-5 py-2.5 text-xs font-semibold tracking-wider uppercase transition-colors ${
+                      className={`rounded-full px-5 py-2.5 text-center text-xs font-semibold tracking-wider uppercase transition-colors ${
                         kind === "commission"
                           ? "bg-[#1D252D] text-white"
                           : "border border-[#6C7A89]/25 text-ink-muted hover:text-ink"
@@ -430,7 +436,7 @@ export function EnquiryForm() {
                         setKind("artist");
                         setErrors({});
                       }}
-                      className={`rounded-full px-5 py-2.5 text-xs font-semibold tracking-wider uppercase transition-colors ${
+                      className={`rounded-full px-5 py-2.5 text-center text-xs font-semibold tracking-wider uppercase transition-colors ${
                         kind === "artist"
                           ? "bg-[#1D252D] text-white"
                           : "border border-[#6C7A89]/25 text-ink-muted hover:text-ink"

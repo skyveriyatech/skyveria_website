@@ -18,7 +18,13 @@ import {
   type InitiativeInfo,
 } from "@/data/ventures";
 import { VentureEmblem } from "@/components/VentureEmblem";
-import { ParallaxLayer, ParallaxReveal } from "@/components/Parallax";
+import {
+  MouseParallaxAnchor,
+  ParallaxImageFrame,
+  ParallaxLayer,
+  ParallaxReveal,
+  PerspectiveTiltCard,
+} from "@/components/Parallax";
 
 interface VentureRedirectGatewayProps {
   initiative: InitiativeInfo;
@@ -96,14 +102,16 @@ export function VentureRedirectGateway({
   );
 
   return (
-    <div className="architectural-grid relative overflow-hidden bg-white px-5 py-12 sm:px-8 sm:py-20">
+    <div className="architectural-grid relative overflow-hidden bg-white px-5 py-8 sm:px-8 sm:py-20">
       <ParallaxLayer
-        speed={-0.15}
-        className="pointer-events-none absolute right-10 top-8 select-none"
+        speed={-0.18}
+        className="pointer-events-none absolute right-6 top-6 select-none sm:right-10 sm:top-8"
       >
-        <span className="font-display text-[16rem] leading-none font-semibold text-[#6C7A89]/[0.05]">
-          {initiative.numeral}
-        </span>
+        <MouseParallaxAnchor strength={-20}>
+          <span className="font-display text-[7.5rem] leading-none font-semibold text-[#6C7A89]/[0.05] sm:text-[16rem]">
+            {initiative.numeral}
+          </span>
+        </MouseParallaxAnchor>
       </ParallaxLayer>
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-10">
@@ -136,8 +144,8 @@ export function VentureRedirectGateway({
           {/* Left Initiative Details */}
           <ParallaxLayer speed={-0.03} className="lg:col-span-7">
             <ParallaxReveal>
-              <div className="editorial-panel flex h-full flex-col justify-between overflow-hidden rounded-2xl">
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F8FAFC]">
+              <PerspectiveTiltCard className="editorial-panel flex h-full flex-col justify-between overflow-hidden rounded-2xl">
+                <ParallaxImageFrame className="aspect-[16/9] w-full bg-[#F8FAFC]">
                   <Image
                     src={initiative.imageUrl}
                     alt={initiative.imageAlt}
@@ -146,9 +154,9 @@ export function VentureRedirectGateway({
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover"
                   />
-                </div>
+                </ParallaxImageFrame>
 
-                <div className="flex flex-1 flex-col justify-between p-8 sm:p-12">
+                <div className="flex flex-1 flex-col justify-between p-6 sm:p-12">
                   <div>
                     <div className="flex flex-wrap items-center gap-4">
                       <VentureEmblem slug={initiative.slug} size="lg" />
@@ -201,7 +209,7 @@ export function VentureRedirectGateway({
                     ))}
                   </div>
                 </div>
-              </div>
+              </PerspectiveTiltCard>
             </ParallaxReveal>
           </ParallaxLayer>
 
