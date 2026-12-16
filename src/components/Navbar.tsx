@@ -47,19 +47,11 @@ export function Navbar() {
               className="group flex shrink-0 items-center gap-2.5 focus:outline-none sm:gap-3"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#6C7A89]/30 bg-[#6C7A89] text-white transition-colors duration-200 group-hover:bg-[#1D252D] sm:h-9 sm:w-9">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3L4 8.5L12 14L20 8.5L12 3Z" />
-                  <path d="M4 13L12 18.5L20 13" />
-                </svg>
+                <img
+                  src="/logo.svg"
+                  alt="Skyveriya Tech logo"
+                  className="h-full w-full rounded-full object-cover"
+                />
               </span>
               <span className="font-display text-xl font-semibold tracking-wider text-ink uppercase sm:text-2xl">
                 Skyveriya
