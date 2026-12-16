@@ -434,20 +434,17 @@ export default function Home() {
                       </ParallaxImageFrame>
 
                       <div className="p-6 sm:p-8">
-                        <div className="flex items-center justify-between gap-4">
-                          <VentureEmblem slug={item.slug} size="md" />
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <VentureEmblem slug={item.slug} size="md" />
+                            <h3 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+                              {item.name}
+                            </h3>
+                          </div>
                           <span className="font-display text-3xl leading-none font-semibold text-[#6C7A89]/30 select-none">
                             {item.numeral}
                           </span>
                         </div>
-
-                        <p className="mt-6 text-xs font-semibold tracking-wider text-slate-brand uppercase">
-                          {item.category}
-                        </p>
-
-                        <h3 className="font-display mt-2 text-2xl font-semibold text-ink sm:text-3xl">
-                          {item.name}
-                        </h3>
 
                         <p className="font-display mt-2 text-base italic text-slate-brand">
                           {item.tagline}
