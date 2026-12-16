@@ -1,22 +1,13 @@
 <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Secondary inner ribbon fold (sky blue, merged into the S) -->
+  <path
+    d="M44 106C68 104 82 94 78 82C74 70 50 68 44 54C39 42 50 28 70 24C46 28 32 44 38 60C44 76 70 78 72 90C74 100 60 106 44 106Z"
+    fill="#38BDF8"
+  />
+
   <!-- Primary flowing calligraphic S-ribbon (deep ink) -->
   <path
     d="M84 22C50 28 32 48 44 66C54 80 86 78 90 94C93 106 78 114 54 112C76 118 102 108 100 88C98 68 62 66 56 52C50 38 64 26 84 22Z"
     fill="#1D252D"
-  />
-
-  <!-- Secondary inner ribbon fold (slate-ink) -->
-  <path
-    d="M44 106C68 104 82 94 78 82C74 70 50 68 44 54C39 42 50 28 70 24C46 28 32 44 38 60C44 76 70 78 72 90C74 100 60 106 44 106Z"
-    fill="#1D252D"
-    fill-opacity="0.22"
-  />
-
-  <!-- Single subtle sky-blue orbital accent -->
-  <path
-    d="M32 76C28 92 40 108 62 112"
-    stroke="#3B82F6"
-    stroke-width="3.2"
-    stroke-linecap="round"
   />
 </svg>
