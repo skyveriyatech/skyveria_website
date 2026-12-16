@@ -416,14 +416,14 @@ export default function Home() {
           </div>
 
           <ParallaxReveal>
-            <div className="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 pb-4 lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0">
+            <div className="no-scrollbar -mx-5 mt-3 flex items-stretch snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 pb-4 lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0">
               {INITIATIVE_LIST.map((item, idx) => (
                 <div
                   key={item.slug}
                   style={{ transitionDelay: `${idx * 110}ms` }}
-                  className="stagger-card h-full w-[78vw] max-w-[360px] shrink-0 snap-start lg:w-auto lg:max-w-none"
+                  className="stagger-card flex w-[78vw] max-w-[360px] shrink-0 snap-start lg:w-auto lg:max-w-none"
                 >
-                  <PerspectiveTiltCard className="editorial-panel group flex h-full flex-col justify-between overflow-hidden rounded-2xl transition-colors duration-300 hover:border-[#6C7A89]/45">
+                  <PerspectiveTiltCard className="editorial-panel group flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl transition-colors duration-300 hover:border-[#6C7A89]/45">
                     <div>
                       <ParallaxImageFrame className="aspect-[16/10] w-full bg-[#F8FAFC]">
                         <LazyParallaxImage
@@ -445,10 +445,6 @@ export default function Home() {
                             {item.numeral}
                           </span>
                         </div>
-
-                        <p className="font-display mt-2 text-base italic text-slate-brand">
-                          {item.tagline}
-                        </p>
 
                         <p className="mt-4 text-sm leading-relaxed text-ink-muted">
                           {item.description}
