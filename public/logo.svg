@@ -1,28 +1,22 @@
 <svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Minimal architectural outer ring -->
-  <circle cx="64" cy="64" r="56" stroke="#1D252D" stroke-width="3.5" stroke-opacity="0.16"/>
-
-  <!-- Upper interlocking S-arc (deep ink) -->
+  <!-- Primary flowing calligraphic S-ribbon (deep ink) -->
   <path
-    d="M84 36C74 28 54 28 45 38C36 48 40 60 56 64L72 68"
-    stroke="#1D252D"
-    stroke-width="8.5"
-    stroke-linecap="round"
+    d="M84 22C50 28 32 48 44 66C54 80 86 78 90 94C93 106 78 114 54 112C76 118 102 108 100 88C98 68 62 66 56 52C50 38 64 26 84 22Z"
+    fill="#1D252D"
   />
 
-  <!-- Lower interlocking S-arc (slate accent) -->
+  <!-- Secondary inner ribbon fold (slate-ink) -->
   <path
-    d="M44 92C54 100 74 100 83 90C92 80 88 68 72 64L56 60"
-    stroke="#6C7A89"
-    stroke-width="8.5"
-    stroke-linecap="round"
+    d="M44 106C68 104 82 94 78 82C74 70 50 68 44 54C39 42 50 28 70 24C46 28 32 44 38 60C44 76 70 78 72 90C74 100 60 106 44 106Z"
+    fill="#1D252D"
+    fill-opacity="0.22"
   />
 
-  <!-- Crisp central horizon/bridge accent -->
+  <!-- Single subtle sky-blue orbital accent -->
   <path
-    d="M52 64H76"
-    stroke="#1D252D"
-    stroke-width="3"
+    d="M32 76C28 92 40 108 62 112"
+    stroke="#3B82F6"
+    stroke-width="3.2"
     stroke-linecap="round"
   />
 </svg>
