@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 interface ParallaxLayerProps {
@@ -110,8 +111,7 @@ export function ParallaxImageFrame({
     const update = () => {
       const rect = outer.getBoundingClientRect();
       const vh = window.innerHeight || 900;
-      // Normalized progress from -1 (below) to +1 (above)
-      const progress = ((rect.top + rect.height / 2) - vh / 2) / vh;
+      const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
       const clamped = Math.max(-1, Math.min(1, progress));
       const shiftY = clamped * -22;
       const scale = 1.12 - Math.abs(clamped) * 0.04;
@@ -147,13 +147,81 @@ export function ParallaxImageFrame({
   );
 }
 
+interface LazyParallaxImageProps {
+  src: string;
+  alt: string;
+  sizes: string;
+  className?: string;
+}
+
+/**
+ * Scroll-triggered lazy-loaded image with architectural shimmer skeleton
+ * and smooth curtain + scale unveil once in view and decoded.
+ */
+export function LazyParallaxImage({
+  src,
+  alt,
+  sizes,
+  className = "",
+}: LazyParallaxImageProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.01, rootMargin: "120px 900px 120px 900px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative h-full w-full overflow-hidden bg-[#EEF2F6] ${
+        !loaded ? "lazy-shimmer" : ""
+      }`}
+    >
+      {inView && (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          loading="lazy"
+          sizes={sizes}
+          onLoad={() => setLoaded(true)}
+          className={`object-cover transition-all duration-700 ease-out ${
+            loaded
+              ? "scale-100 opacity-100"
+              : "scale-105 opacity-0"
+          } ${className}`}
+        />
+      )}
+    </div>
+  );
+}
+
 interface ScrollScrubExpandProps {
   children: React.ReactNode;
   className?: string;
 }
 
 /**
- * Continuous scroll-driven reveal: expands clip-path & subtle scale as section enters viewport.
+ * Continuous scroll-driven reveal: smoothly expands scale and softens corner radius
+ * as the section enters the viewport.
  */
 export function ScrollScrubExpand({
   children,
@@ -175,9 +243,8 @@ export function ScrollScrubExpand({
       const vh = window.innerHeight || 900;
       const raw = (vh - rect.top) / (vh * 0.65);
       const t = Math.max(0, Math.min(1, raw));
-      // Smooth ease-out
       const eased = 1 - Math.pow(1 - t, 3);
-      const scale = 0.94 + eased * 0.06;
+      const scale = 0.93 + eased * 0.07;
       const radius = 28 - eased * 12;
       el.style.transform = `scale(${scale.toFixed(4)})`;
       el.style.borderRadius = `${radius.toFixed(1)}px`;
@@ -340,7 +407,7 @@ interface ParallaxRevealProps {
 }
 
 /**
- * Smooth editorial reveal when an element enters the viewport.
+ * Scroll-triggered smooth reveal when content enters the viewport.
  */
 export function ParallaxReveal({
   children,
@@ -369,7 +436,7 @@ export function ParallaxReveal({
           }
         }
       },
-      { threshold: 0.01, rootMargin: "0px 900px -20px 900px" }
+      { threshold: 0.06, rootMargin: "0px 900px -48px 900px" }
     );
 
     observer.observe(el);

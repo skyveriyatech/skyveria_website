@@ -5,6 +5,7 @@ import { INITIATIVE_LIST } from "@/data/ventures";
 import { VentureEmblem } from "@/components/VentureEmblem";
 import { KineticMarquee } from "@/components/KineticMarquee";
 import {
+  LazyParallaxImage,
   MouseParallaxAnchor,
   ParallaxImageFrame,
   ParallaxLayer,
@@ -308,43 +309,46 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
-            {WHAT_WE_DO.map((item, idx) => (
-              <ParallaxLayer
-                key={item.index}
-                speed={idx % 2 === 0 ? -0.025 : 0.025}
-                maxShift={24}
-                className="w-[84vw] max-w-[360px] shrink-0 snap-center md:w-auto md:max-w-none"
-              >
-                <ParallaxReveal delayMs={idx * 90} className="h-full">
-                  <PerspectiveTiltCard
-                    className={`editorial-panel group flex h-full flex-col overflow-hidden rounded-2xl border-t-2 ${item.accentBorder}`}
+          <ParallaxReveal>
+            <div className="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
+              {WHAT_WE_DO.map((item, idx) => (
+                <ParallaxLayer
+                  key={item.index}
+                  speed={idx % 2 === 0 ? -0.025 : 0.025}
+                  maxShift={24}
+                  className="w-[78vw] max-w-[350px] shrink-0 snap-start md:w-auto md:max-w-none"
+                >
+                  <div
+                    style={{ transitionDelay: `${idx * 100}ms` }}
+                    className="stagger-card h-full"
                   >
-                    <ParallaxImageFrame className="aspect-[16/10] w-full bg-[#F8FAFC]">
-                      <Image
-                        src={item.imageUrl}
-                        alt={item.imageAlt}
-                        fill
-                        sizes="(max-width: 768px) 85vw, 50vw"
-                        className="object-cover"
-                      />
-                    </ParallaxImageFrame>
-                    <div className="p-6 sm:p-9">
-                      <span className="font-display text-2xl font-semibold italic text-slate-brand">
-                        {item.index}
-                      </span>
-                      <h3 className="font-display mt-2.5 text-2xl font-semibold text-ink sm:mt-3 sm:text-3xl">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </PerspectiveTiltCard>
-                </ParallaxReveal>
-              </ParallaxLayer>
-            ))}
-          </div>
+                    <PerspectiveTiltCard
+                      className={`editorial-panel group flex h-full flex-col overflow-hidden rounded-2xl border-t-2 ${item.accentBorder}`}
+                    >
+                      <ParallaxImageFrame className="aspect-[16/10] w-full bg-[#F8FAFC]">
+                        <LazyParallaxImage
+                          src={item.imageUrl}
+                          alt={item.imageAlt}
+                          sizes="(max-width: 768px) 80vw, 50vw"
+                        />
+                      </ParallaxImageFrame>
+                      <div className="p-6 sm:p-9">
+                        <span className="font-display text-2xl font-semibold italic text-slate-brand">
+                          {item.index}
+                        </span>
+                        <h3 className="font-display mt-2.5 text-2xl font-semibold text-ink sm:mt-3 sm:text-3xl">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </PerspectiveTiltCard>
+                  </div>
+                </ParallaxLayer>
+              ))}
+            </div>
+          </ParallaxReveal>
 
           {/* Who We Work With */}
           <ParallaxReveal>
@@ -363,13 +367,17 @@ export default function Home() {
                 </div>
 
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-                  {COLLABORATORS.map((partner) => (
+                  {COLLABORATORS.map((partner, idx) => (
                     <li
                       key={partner}
-                      className="flex items-start gap-3 border-b border-[#6C7A89]/15 pb-3 text-sm font-medium text-ink transition-transform duration-200 hover:translate-x-1"
+                      className="border-b border-[#6C7A89]/15 pb-3"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6C7A89]" />
-                      <span>{partner}</span>
+                      <ParallaxReveal delayMs={idx * 65}>
+                        <div className="flex items-start gap-3 text-sm font-medium text-ink transition-transform duration-200 hover:translate-x-1">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6C7A89]" />
+                          <span>{partner}</span>
+                        </div>
+                      </ParallaxReveal>
                     </li>
                   ))}
                 </ul>
@@ -407,68 +415,68 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0">
-            {INITIATIVE_LIST.map((item, idx) => (
-              <ParallaxReveal
-                key={item.slug}
-                delayMs={idx * 110}
-                className="h-full w-[85vw] max-w-[370px] shrink-0 snap-center lg:w-auto lg:max-w-none"
-              >
-                <PerspectiveTiltCard className="editorial-panel group flex h-full flex-col justify-between overflow-hidden rounded-2xl transition-colors duration-300 hover:border-[#6C7A89]/45">
-                  <div>
-                    <ParallaxImageFrame className="aspect-[16/10] w-full bg-[#F8FAFC]">
-                      <Image
-                        src={item.imageUrl}
-                        alt={item.imageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 85vw, 33vw"
-                        className="object-cover"
-                      />
-                    </ParallaxImageFrame>
+          <ParallaxReveal>
+            <div className="no-scrollbar -mx-5 mt-3 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 pb-4 lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0">
+              {INITIATIVE_LIST.map((item, idx) => (
+                <div
+                  key={item.slug}
+                  style={{ transitionDelay: `${idx * 110}ms` }}
+                  className="stagger-card h-full w-[78vw] max-w-[360px] shrink-0 snap-start lg:w-auto lg:max-w-none"
+                >
+                  <PerspectiveTiltCard className="editorial-panel group flex h-full flex-col justify-between overflow-hidden rounded-2xl transition-colors duration-300 hover:border-[#6C7A89]/45">
+                    <div>
+                      <ParallaxImageFrame className="aspect-[16/10] w-full bg-[#F8FAFC]">
+                        <LazyParallaxImage
+                          src={item.imageUrl}
+                          alt={item.imageAlt}
+                          sizes="(max-width: 1024px) 80vw, 33vw"
+                        />
+                      </ParallaxImageFrame>
 
-                    <div className="p-6 sm:p-8">
-                      <div className="flex items-center justify-between gap-4">
-                        <VentureEmblem slug={item.slug} size="md" />
-                        <span className="font-display text-3xl leading-none font-semibold text-[#6C7A89]/30 select-none">
-                          {item.numeral}
-                        </span>
+                      <div className="p-6 sm:p-8">
+                        <div className="flex items-center justify-between gap-4">
+                          <VentureEmblem slug={item.slug} size="md" />
+                          <span className="font-display text-3xl leading-none font-semibold text-[#6C7A89]/30 select-none">
+                            {item.numeral}
+                          </span>
+                        </div>
+
+                        <p className="mt-6 text-xs font-semibold tracking-wider text-slate-brand uppercase">
+                          {item.category}
+                        </p>
+
+                        <h3 className="font-display mt-2 text-2xl font-semibold text-ink sm:text-3xl">
+                          {item.name}
+                        </h3>
+
+                        <p className="font-display mt-2 text-base italic text-slate-brand">
+                          {item.tagline}
+                        </p>
+
+                        <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+                          {item.description}
+                        </p>
+
+                        <p className="mt-6 text-xs font-semibold tracking-wide text-ink">
+                          {item.pillars.join("  |  ")}
+                        </p>
                       </div>
-
-                      <p className="mt-6 text-xs font-semibold tracking-wider text-slate-brand uppercase">
-                        {item.category}
-                      </p>
-
-                      <h3 className="font-display mt-2 text-2xl font-semibold text-ink sm:text-3xl">
-                        {item.name}
-                      </h3>
-
-                      <p className="font-display mt-2 text-base italic text-slate-brand">
-                        {item.tagline}
-                      </p>
-
-                      <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-                        {item.description}
-                      </p>
-
-                      <p className="mt-6 text-xs font-semibold tracking-wide text-ink">
-                        {item.pillars.join("  |  ")}
-                      </p>
                     </div>
-                  </div>
 
-                  <div className="border-t border-[#6C7A89]/15 px-8 py-6">
-                    <Link
-                      href={`/${item.slug}`}
-                      className="btn-elegant-dark inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold tracking-wider uppercase"
-                    >
-                      <span>{item.ctaLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </PerspectiveTiltCard>
-              </ParallaxReveal>
-            ))}
-          </div>
+                    <div className="border-t border-[#6C7A89]/15 px-6 py-5 sm:px-8 sm:py-6">
+                      <Link
+                        href={`/${item.slug}`}
+                        className="btn-elegant-dark inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold tracking-wider uppercase"
+                      >
+                        <span>{item.ctaLabel}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </PerspectiveTiltCard>
+                </div>
+              ))}
+            </div>
+          </ParallaxReveal>
         </div>
       </section>
 
@@ -514,12 +522,10 @@ export default function Home() {
                 <ParallaxLayer speed={0.05} maxShift={36}>
                   <PerspectiveTiltCard className="editorial-panel rounded-2xl">
                     <ParallaxImageFrame className="aspect-[16/10] rounded-2xl bg-[#F8FAFC]">
-                      <Image
+                      <LazyParallaxImage
                         src={ARTIST_NETWORK_IMAGE.url}
                         alt={ARTIST_NETWORK_IMAGE.alt}
-                        fill
                         sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover"
                       />
                     </ParallaxImageFrame>
                   </PerspectiveTiltCard>
