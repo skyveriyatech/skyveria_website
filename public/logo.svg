@@ -1,6 +1,30 @@
-<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="128" height="128" rx="64" fill="#1E242B"/>
-  <path d="M64 28L96 46L64 64L32 46L64 28Z" fill="#F8FAFC"/>
-  <path d="M32 64L64 82L96 64" stroke="#94A3B8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 82L64 100L96 82" stroke="#64748B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Top-right orbital arcs -->
+  <path d="M68 48 C96 34, 134 44, 146 78" stroke="#5C1D13" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M72 56 C98 44, 130 53, 141 84" stroke="#8C3627" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M76 64 C99 54, 126 62, 136 90" stroke="#B54935" stroke-width="2" stroke-linecap="round"/>
+  <path d="M80 72 C100 64, 122 71, 131 96" stroke="#C96D59" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M66 54 C76 47, 87 44, 98 44" stroke="#2D7BE5" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Bottom-left orbital arcs -->
+  <path d="M52 94 C46 126, 70 156, 108 154" stroke="#8C3627" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M59 90 C54 120, 76 147, 110 146" stroke="#C96D59" stroke-width="2" stroke-linecap="round"/>
+  <path d="M66 86 C62 114, 82 138, 112 138" stroke="#D89A8C" stroke-width="2" stroke-linecap="round"/>
+  <path d="M73 82 C70 108, 88 129, 114 130" stroke="#2D7BE5" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M80 78 C78 102, 94 120, 116 122" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Graduated dots along top-right -->
+  <circle cx="98" cy="28" r="3.2" fill="#5C1D13"/>
+  <circle cx="111" cy="29" r="3.8" fill="#6E2418"/>
+  <circle cx="123" cy="33" r="4.3" fill="#8C3627"/>
+  <circle cx="134" cy="40" r="4.6" fill="#A84230"/>
+  <circle cx="143" cy="49" r="4.8" fill="#C4624F"/>
+  <circle cx="149" cy="60" r="5" fill="#D48B7C"/>
+  <circle cx="152" cy="72" r="5.2" fill="#2D7BE5"/>
+
+  <!-- Bold sweeping S-ribbon (primary mahogany) -->
+  <path d="M88 30 C52 46, 46 78, 78 95 C106 110, 128 118, 124 142 C136 126, 134 102, 104 86 C74 70, 68 48, 88 30 Z" fill="#5C1D13"/>
+
+  <!-- Lower sweeping S-ribbon accent (terracotta) -->
+  <path d="M84 99 C108 112, 118 128, 102 154 C122 146, 130 128, 116 112 C106 102, 95 100, 84 99 Z" fill="#B54935"/>
 </svg>

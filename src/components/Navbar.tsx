@@ -46,11 +46,11 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
               className="group flex shrink-0 items-center gap-2.5 focus:outline-none sm:gap-3"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#6C7A89]/30 bg-[#6C7A89] text-white transition-colors duration-200 group-hover:bg-[#1D252D] sm:h-9 sm:w-9">
+              <span className="flex h-9 w-9 items-center justify-center sm:h-10 sm:w-10">
                 <img
                   src="/logo.svg"
                   alt="Skyveriya Tech logo"
-                  className="h-full w-full rounded-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               </span>
               <span className="font-display text-xl font-semibold tracking-wider text-ink uppercase sm:text-2xl">
